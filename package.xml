@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>xarm_perturbations</name>
+  <version>0.0.1</version>
+  <description>xArm Lite6 controller and trajectory generator</description>
+  <maintainer email="user@todo.todo">user</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

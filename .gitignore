@@ -1,0 +1,13 @@
+# Ignorar carpetas de compilación locales del paquete
+install/
+build/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Archivos de usuario/IDE
+.vscode/
+.idea/
+*.swp
