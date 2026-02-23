@@ -9,39 +9,28 @@ import math
 import time
 
 
+# Letras usadas en DREAM TEAM 2: D, R, E, A, M, T, 2
 LETTERS = {
-    'G': [[(0.5, 0.8), (0.3, 1.0), (0.1, 1.0), (0.0, 0.8),
-        (0.0, 0.2), (0.1, 0.0), (0.3, 0.0), (0.5, 0.2),
-        (0.5, 0.5), (0.25, 0.5)]],
-    'U': [[(0.0, 1.0), (0.0, 0.2), (0.1, 0.0), (0.3, 0.0), (0.4, 0.2), (0.4, 1.0)]],
-    'S': [[(0.4, 0.85), (0.3, 1.0), (0.1, 1.0), (0.0, 0.85),
-        (0.0, 0.6), (0.2, 0.5), (0.4, 0.4),
-        (0.4, 0.15), (0.3, 0.0), (0.1, 0.0), (0.0, 0.15)]],
-    'J': [[(0.3, 1.0), (0.3, 0.2), (0.2, 0.0), (0.1, 0.0), (0.0, 0.15)]],
-    'E': [[(0.4, 1.0), (0.0, 1.0), (0.0, 0.5), (0.3, 0.5)],
-        [(0.0, 0.5), (0.0, 0.0), (0.4, 0.0)]],
-    'L': [[(0.0, 1.0), (0.0, 0.0), (0.4, 0.0)]],
-    'I': [[(0.1, 1.0), (0.3, 1.0)],
-        [(0.2, 1.0), (0.2, 0.0)],
-        [(0.1, 0.0), (0.3, 0.0)]],
-    'A': [[(0.0, 0.0), (0.25, 1.0), (0.5, 0.0)],
-        [(0.1, 0.4), (0.4, 0.4)]],
+    'D': [[(0.0, 0.0), (0.0, 1.0)],
+        [(0.0, 1.0), (0.3, 1.0), (0.5, 0.8), (0.5, 0.2), (0.3, 0.0), (0.0, 0.0)]],
     'R': [[(0.0, 0.0), (0.0, 1.0)],
         [(0.0, 1.0), (0.35, 1.0), (0.4, 0.8), (0.35, 0.5), (0.0, 0.5)],
         [(0.15, 0.5), (0.4, 0.0)]],
+    'E': [[(0.4, 1.0), (0.0, 1.0), (0.0, 0.5), (0.3, 0.5)],
+        [(0.0, 0.5), (0.0, 0.0), (0.4, 0.0)]],
+    'A': [[(0.0, 0.0), (0.25, 1.0), (0.5, 0.0)],
+        [(0.1, 0.4), (0.4, 0.4)]],
     'M': [[(0.0, 0.0), (0.0, 1.0), (0.25, 0.5), (0.5, 1.0), (0.5, 0.0)]],
-    'N': [[(0.0, 0.0), (0.0, 1.0), (0.4, 0.0), (0.4, 1.0)]],
-    'D': [[(0.0, 0.0), (0.0, 1.0)],
-        [(0.0, 1.0), (0.3, 1.0), (0.5, 0.8), (0.5, 0.2), (0.3, 0.0), (0.0, 0.0)]],
-    'O': [[(0.25, 0.0), (0.0, 0.2), (0.0, 0.8), (0.25, 1.0),
-        (0.5, 0.8), (0.5, 0.2), (0.25, 0.0)]],
+    'T': [[(0.0, 1.0), (0.5, 1.0)],
+        [(0.25, 1.0), (0.25, 0.0)]],
+    '2': [[(0.0, 0.8), (0.1, 1.0), (0.3, 1.0), (0.4, 0.8),
+        (0.4, 0.6), (0.0, 0.2), (0.0, 0.0), (0.4, 0.0)]],
 }
 
 NAMES = {
-    'GUS':     ['G', 'U', 'S'],
-    'JESS':    ['J', 'E', 'S', 'S'],
-    'LUIS':    ['L', 'U', 'I', 'S'],
-    'ARMANDO': ['A', 'R', 'M', 'A', 'N', 'D', 'O'],
+    'DREAM': ['D', 'R', 'E', 'A', 'M'],
+    'TEAM':  ['T', 'E', 'A', 'M'],
+    '2':     ['2'],
 }
 
 
@@ -50,7 +39,7 @@ def interpolate(p1, p2, steps=8):
             p1[1] + i/steps*(p2[1]-p1[1])) for i in range(steps+1)]
 
 
-def build_trajectory(names_list, scale=0.025, letter_gap=0.010, name_gap=0.020):
+def build_trajectory(names_list, scale=0.025, letter_gap=0.004, name_gap=0.008):
     traj = []
     cursor = 0.0
     for name in names_list:
@@ -68,7 +57,7 @@ def build_trajectory(names_list, scale=0.025, letter_gap=0.010, name_gap=0.020):
         cursor += name_gap
     return traj
 
-#Genera imagen PNG mostrando los trazos pen-down.
+
 def save_trajectory_plot(trajectory, output_path='/tmp/nombres_trazados.png'):
     try:
         import matplotlib
@@ -93,7 +82,7 @@ def save_trajectory_plot(trajectory, output_path='/tmp/nombres_trazados.png'):
 
         ax.set_xlabel('Y — lateral (cm)', color='white')
         ax.set_ylabel('Z — altura (cm)', color='white')
-        ax.set_title('Trayectoria trazada: GUS  JESS  LUIS  ARMANDO',
+        ax.set_title('Trayectoria trazada: DREAM TEAM 2',
                     color='white', fontsize=13, pad=12)
         ax.tick_params(colors='white')
         ax.spines['bottom'].set_color('gray')
@@ -119,10 +108,10 @@ class NameWriterNode(Node):
         self.declare_parameter('speed', 0.012)
         self.declare_parameter('fast_speed', 0.025)
         self.declare_parameter('letter_scale', 0.025)
-        self.declare_parameter('letter_gap', 0.008)
-        self.declare_parameter('name_gap', 0.015)
+        self.declare_parameter('letter_gap', 0.004)
+        self.declare_parameter('name_gap', 0.008)
         self.declare_parameter('frame_id', 'link_base')
-        self.declare_parameter('names', ['GUS', 'JESS', 'LUIS', 'ARMANDO'])
+        self.declare_parameter('names', ['DREAM', 'TEAM', '2'])
         self.declare_parameter('loop', False)
         self.declare_parameter('wait_time', 6.0)
         self.declare_parameter('publish_rate', 50.0)
@@ -144,19 +133,19 @@ class NameWriterNode(Node):
         self.initialized = False
         self.start_time = time.time()
 
-        self.get_logger().info('NameWriter iniciado. Moviendo a posición segura...')
+        self.get_logger().info('NameWriter iniciado. Moviendo a posicion segura...')
         self._move_to_safe_position()
 
     def _move_to_safe_position(self):
         msg = JointTrajectory()
         msg.joint_names = ['joint1', 'joint2', 'joint3', 'joint4', 'joint5', 'joint6']
         pt = JointTrajectoryPoint()
-        pt.positions = [0.0, -0.5, 0.5, 0.0, 1.0, 0.0]
+        pt.positions = [0.0, -0.5, 0.5, 0.0, -1.0, 0.0]  # joint5=-1.0 evita singularidad
         pt.time_from_start = Duration(sec=4)
         msg.points = [pt]
         for _ in range(10):
             self.joint_pub.publish(msg)
-        self.get_logger().info('Posición segura enviada. Esperando 6s...')
+        self.get_logger().info('Posicion segura enviada. Esperando 6s...')
 
     def _build(self):
         names = self.get_parameter('names').value
@@ -164,8 +153,16 @@ class NameWriterNode(Node):
         gap = self.get_parameter('letter_gap').value
         ngap = self.get_parameter('name_gap').value
         self.trajectory = build_trajectory(names, scale, gap, ngap)
+
+        ys = [p[0] for p in self.trajectory]
+        zs = [p[1] for p in self.trajectory]
         self.get_logger().info(
             f'Trayectoria: {len(self.trajectory)} puntos | Escala: {scale*100:.1f}cm/unidad')
+        self.get_logger().info(
+            f'Rango Y: {min(ys)*100:.1f}cm a {max(ys)*100:.1f}cm '
+            f'(total {(max(ys)-min(ys))*100:.1f}cm)')
+        self.get_logger().info(
+            f'Rango Z: {min(zs)*100:.1f}cm a {max(zs)*100:.1f}cm')
 
     def timer_callback(self):
         now = time.time()
@@ -178,7 +175,7 @@ class NameWriterNode(Node):
         if not self.initialized:
             self._build()
             self.initialized = True
-            self.get_logger().info('¡Iniciando trazado!')
+            self.get_logger().info('Iniciando trazado!')
             return
 
         if self.done:
@@ -193,14 +190,14 @@ class NameWriterNode(Node):
 
         if self.traj_index >= len(self.trajectory):
             self.done = True
-            self.get_logger().info('¡Trayectoria completada!')
+            self.get_logger().info('Trayectoria completada!')
             out = self.get_parameter('plot_output').value
             ok = save_trajectory_plot(self.trajectory, out)
             if ok:
-                self.get_logger().info(f'✓ Imagen guardada en: {out}')
-                self.get_logger().info(f'  Cópiala con: cp {out} ~/dev_ws/')
+                self.get_logger().info(f'Imagen guardada en: {out}')
+                self.get_logger().info(f'Copiala con: cp {out} ~/dev_ws/')
             else:
-                self.get_logger().warn('No se pudo guardar la imagen (matplotlib no disponible)')
+                self.get_logger().warn('No se pudo guardar imagen (matplotlib no disponible)')
             return
 
         target_y, target_z, pen_down = self.trajectory[self.traj_index]

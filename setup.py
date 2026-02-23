@@ -17,9 +17,6 @@ setup(
     entry_points={
         'console_scripts': [
             'name_writer = xarm_perturbations.name_writer:main',
-            'circle_maker = xarm_perturbations.circle_maker:main',
-            'position_controller = xarm_perturbations.position_controller:main',
-            'perturbation_injector = xarm_perturbations.perturbation_injector:main',
         ],
     },
 )
